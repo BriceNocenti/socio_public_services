@@ -2,20 +2,20 @@ source("Demarrage.R", encoding = "UTF-8")
 
 #Importer bases de données CT 2005 2013, 2016 et 2019 ----
 ct05 <- read_sav(
-  "~\\Data\\Conditions de travail\\CT2005\\ct05diffusion.sav",
+  "~/Data/Conditions de travail/CT2005/ct05diffusion.sav",
   NULL)
 names(ct05) <- str_to_upper(names(ct05))
 
 ct13 <- read_sas(
-  "~\\Data\\Conditions de travail\\CT2013_IND\\SAS\\individus_ct2013.sas7bdat",
+  "~/Data/Conditions de travail/CT2013_IND/SAS/individus_ct2013.sas7bdat",
   NULL)
 
 ct16 <- read_sas(
-  "~\\Data\\Conditions de travail\\CT2016_IND\\SAS\\individus_ao_rps2016_quetelet.sas7bdat",
+  "~/Data/Conditions de travail/CT2016_IND/SAS/individus_ao_rps2016_quetelet.sas7bdat",
   NULL)
 
 ct19 <- read_sas(
-  "~\\Data\\Conditions de travail\\CT2019_IND\\SAS\\individus_ao_ct2019_adisp.sas7bdat",
+  "~/Data/Conditions de travail/CT2019_IND/SAS/individus_ao_ct2019_adisp.sas7bdat",
   NULL)
 
 
@@ -8952,8 +8952,8 @@ ct <- ct %>%
 
 ## Employeur CJ CASD -------------------
 #   CJ : catégories juridiques SIRENE
-CT2016_EMPcj      <- readr::read_csv("~\\Data\\Conditions de travail\\Variables CASD\\CT2016_EMPcj.csv"     , col_types = "c") |> deframe()
-CT2019_EMPcj      <- readr::read_csv("~\\Data\\Conditions de travail\\Variables CASD\\CT2019_EMPcj.csv"     , col_types = "c") |> deframe()
+CT2016_EMPcj      <- readr::read_csv("~/Data/Conditions de travail/Variables CASD/CT2016_EMPcj.csv"     , col_types = "c") |> deframe()
+CT2019_EMPcj      <- readr::read_csv("~/Data/Conditions de travail/Variables CASD/CT2019_EMPcj.csv"     , col_types = "c") |> deframe()
 
 ct$EMPcj <- NA_character_
 ct$EMPcj[ct$ANNEE == "2016"] <- CT2016_EMPcj
@@ -8961,8 +8961,8 @@ ct$EMPcj[ct$ANNEE == "2019"] <- CT2019_EMPcj
 ct$EMPcj <- as.factor(ct$EMPcj) |> fct_recode("NULL" = "NA")
 # tab(ct, EMPcj, EMP, ANNEE, cleannames = TRUE)
 
-CT2016_EMPcj500   <- readr::read_csv("~\\Data\\Conditions de travail\\Variables CASD\\CT2016_EMPcj500.csv"  , col_types = "c") |> deframe()
-CT2019_EMPcj500   <- readr::read_csv("~\\Data\\Conditions de travail\\Variables CASD\\CT2019_EMPcj500.csv"  , col_types = "c") |> deframe()
+CT2016_EMPcj500   <- readr::read_csv("~/Data/Conditions de travail/Variables CASD/CT2016_EMPcj500.csv"  , col_types = "c") |> deframe()
+CT2019_EMPcj500   <- readr::read_csv("~/Data/Conditions de travail/Variables CASD/CT2019_EMPcj500.csv"  , col_types = "c") |> deframe()
 ct$EMPcj500 <- NA_character_
 ct$EMPcj500[ct$ANNEE == "2016"] <- CT2016_EMPcj500
 ct$EMPcj500[ct$ANNEE == "2019"] <- CT2019_EMPcj500
@@ -8970,8 +8970,8 @@ ct$EMPcj500 <- as.factor(ct$EMPcj500) |> fct_recode("NULL" = "NA")
 # tab(ct, EMPcj500, EMP, ANNEE, cleannames = TRUE)
 
 
-CT2016_EMPcj500_2 <- readr::read_csv("~\\Data\\Conditions de travail\\Variables CASD\\CT2016_EMPcj500_2.csv", col_types = "c") |> deframe()
-CT2019_EMPcj500_2 <- readr::read_csv("~\\Data\\Conditions de travail\\Variables CASD\\CT2019_EMPcj500_2.csv", col_types = "c") |> deframe()
+CT2016_EMPcj500_2 <- readr::read_csv("~/Data/Conditions de travail/Variables CASD/CT2016_EMPcj500_2.csv", col_types = "c") |> deframe()
+CT2019_EMPcj500_2 <- readr::read_csv("~/Data/Conditions de travail/Variables CASD/CT2019_EMPcj500_2.csv", col_types = "c") |> deframe()
 ct$EMPcj500_2 <- NA_character_
 ct$EMPcj500_2[ct$ANNEE == "2016"] <- CT2016_EMPcj500_2
 ct$EMPcj500_2[ct$ANNEE == "2019"] <- CT2019_EMPcj500_2

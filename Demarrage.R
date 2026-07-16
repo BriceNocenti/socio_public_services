@@ -148,8 +148,8 @@ c(
 
 # Nomenclatures des corps et des grades
 # nomenc_CORPS_3FP_2010_2019_V1         <- readRDS("~\\Data\\CASD SIASP FGE/nomenc_CORPS_3FP_2010_2019_V1.rds")
-nomenc_CORPS_GRADE_EF_final           <- readRDS("~\\Data\\CASD SIASP FGE/nomenc_CORPS_GRADE_EF_final.rds")
-nomenc_final_with_CONT                <- readRDS("~\\Data\\CASD SIASP FGE/nomenc_final_with_CONT.rds")
+nomenc_CORPS_GRADE_EF_final           <- readRDS("~/Data/CASD SIASP FGE/nomenc_CORPS_GRADE_EF_final.rds")
+nomenc_final_with_CONT                <- readRDS("~/Data/CASD SIASP FGE/nomenc_final_with_CONT.rds")
 
 # nomenc_CORPS_GRADE_EF_final <- openxlsx::read.xlsx("~\\Data\\CASD SIASP FGE\\Nomenclature des corps et grades\\nomenc_CORPS_GRADE_EF_final.xlsx") |> 
 #   as_tibble() |> 
@@ -162,10 +162,17 @@ nomenc_final_with_CONT                <- readRDS("~\\Data\\CASD SIASP FGE/nomenc
 
 ## Fonts management ----
 
+# WARNING: windowsFonts()/windowsFont() are Windows-only (grDevices ships them
+# nowhere else), so an unguarded call aborts the whole script at source() time
+# on Linux. The mapping is not needed there: the cairo/X11 devices resolve the
+# "sans"/"mono" families through fontconfig, which already serves the same
+# DejaVu faces.
 #windowsFonts(sans = windowsFont("DejaVu Sans Condensed")) #Replace "TT Arial"
-windowsFonts(sans = windowsFont("DejaVu Sans"))
-windowsFonts(mono = windowsFont("DejaVu Sans Mono"))
-#windowsFonts(arial = windowsFont("TT Arial"))
+if (.Platform$OS.type == "windows") {
+  windowsFonts(sans = windowsFont("DejaVu Sans"))
+  windowsFonts(mono = windowsFont("DejaVu Sans Mono"))
+  #windowsFonts(arial = windowsFont("TT Arial"))
+}
 
 euros <- stringi::stri_unescape_unicode("\\u20ac")
 up    <- stringi::stri_unescape_unicode("\\u2191")
