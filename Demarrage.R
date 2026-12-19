@@ -9,16 +9,18 @@
 # 
 # #   Installation des packages
 # #    in R Project with renv:: : possibly need to turn off firewall
+# 
+## pak::pkg_install ?? 
 # install.packages(c(
 #   "tidyverse", # "dplyr", "stringr", "forcats", "ggplot2", "tibble", "tidyr", "rlang", "purrr", "vctrs",
 #   "knitr", "rmarkdown", "kableExtra", "devtools", "ragg", "here", "bench", "btw",
-#   "tabxplor", "FactoMineR", "ggfacto", "openxlsx",
-#   "tidymodels", "nnet", "mice", #, "srvyr",
+#   "tabxplor", "FactoMineR", "ggfacto", "openxlsx", "openxlsx2", "mirai", 
+#   "tidymodels", "nnet", "mice", "srvyr",
 #   "TraMineR", "TraMineRextras", "WeightedCluster", "seqhandbook", "fuzzyjoin",
 #   "ggiraph", "ggpattern", "ggnewscale", "widgetframe", "oce",
-#   "DescTools",  "dineq", "gtsummary", # "finalfit",
+#   "DescTools",  "dineq", "gtsummary", 
 #   "fastcluster", "Rfast", "arrow", "duckdb", "tictoc", # "partykit",
-#   "ellmer", "labelled", "qpdf", "rhub", "bookdown", "vroom", "plotly", "finalfit", "ape", 
+#   "ellmer", "labelled", "qpdf", "rhub", "bookdown", "vroom", "plotly", "ape", 
 #   "dodgr", "geodist", "geomtextpath"
 # ))
 # # # # To try in case it's impossible to install any package (first turn off firewall)
@@ -250,29 +252,6 @@ dw    <- stringi::stri_unescape_unicode("\\u2193")
 
 
 
-
-
-
-# New tab functions --------------------------------------------------
-tab_transpose <- function(tabs, name = "variables") {
-  row_var <- tab_get_vars(tabs, "row_var")$row_var
-  totrow_names <- filter(tabs, is_totrow(tabs)) |> pull(1) |> as.character()
-  if (length(totrow_names) >= 2) stop("not working for now with many total rows")
-  totcol_name <- is_totcol(tabs) ; totcol_name <- names(totcol_name[totcol_name])
-  if (length(totcol_name) >= 2) stop("not working for now with many total columns")
-  
-  tabs |>
-    pivot_longer(cols = -1, names_to = name, values_to = "value") |> 
-    pivot_wider(names_from = all_of(row_var), values_from = value, names_sort = TRUE) |> 
-    mutate(across(where(is.character), as_factor)) |>
-    mutate(across(where(is_fmt), ~ set_type(., "col"))) |> 
-    mutate(across(where(is_fmt), ~ as_totcol(., FALSE))) |> 
-    mutate(across(any_of(totrow_names), ~ as_totrow(as_totcol(.), FALSE))) |>
-    mutate(across(where(is_fmt), ~ if_else(!!sym(name) == totcol_name, 
-                                           as_totrow(.), 
-                                           as_totrow(., FALSE)))) |> 
-    new_tab()
-}
 
 
 
