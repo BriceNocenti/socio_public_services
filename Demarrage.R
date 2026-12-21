@@ -150,8 +150,8 @@ c(
 
 # Nomenclatures des corps et des grades
 # nomenc_CORPS_3FP_2010_2019_V1         <- readRDS("~\\Data\\CASD SIASP FGE/nomenc_CORPS_3FP_2010_2019_V1.rds")
-nomenc_CORPS_GRADE_EF_final           <- readRDS("~/Data/CASD SIASP FGE/nomenc_CORPS_GRADE_EF_final.rds")
-nomenc_final_with_CONT                <- readRDS("~/Data/CASD SIASP FGE/nomenc_final_with_CONT.rds")
+nomenc_CORPS_GRADE_EF_final           <- readRDS("~/.lourd/data/casd/siasp_fge/nomenc_CORPS_GRADE_EF_final.rds")
+nomenc_final_with_CONT                <- readRDS("~/.lourd/data/casd/siasp_fge/nomenc_final_with_CONT.rds")
 
 # nomenc_CORPS_GRADE_EF_final <- openxlsx::read.xlsx("~\\Data\\CASD SIASP FGE\\Nomenclature des corps et grades\\nomenc_CORPS_GRADE_EF_final.xlsx") |> 
 #   as_tibble() |> 
